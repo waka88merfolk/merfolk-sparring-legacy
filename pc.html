@@ -146,7 +146,7 @@ kbd{opacity:.5;border-radius:2px}
 .sp .dk .hdr i{width:116px!important}
 .dfn{margin:0 0 2px;font-size:12.500px;color:#86b8c8}
 .f.im{background:linear-gradient(160deg,#2b3034,#1c1f22)}.f.im>s{position:absolute;inset:7% 6% auto;text-decoration:none;font:600 clamp(7px,calc(var(--w,60px)*.13),12px)/1.3 var(--go);color:#c9cdcf;text-align:left;overflow:hidden;word-break:break-all;max-height:60%}.f.im>img{position:relative}
-</style></head><body><div id="app"></div>
+.tk .stk .s1 p.txd{font-size:12.5px;line-height:1.6;color:#cdd6db}.ztx{background:#0c1116f2;color:#ece8df;border:1px solid #3a4650;border-radius:10px;padding:12px 14px;margin-top:8px;width:max(300px,var(--w));box-sizing:border-box}.ztx b{font-size:15px}.ztx p{margin:6px 0 0;font-size:13.5px;line-height:1.65}.sp .txd{display:block!important;margin-top:2px!important}</style></head><body><div id="app"></div>
 <script>
 (()=>{
 const PHONE=0;
@@ -4717,6 +4717,12 @@ async function askC(t){if(!TM.fn||TM.busy||!t.trim())return;TM.busy=true;TM.err=
  TM.busy=false;TM.out='';paint()}
 const chatH=()=>TM.fn?`<div class="cb-l">${TM.msgs.map(m=>`<p class="cb ${m.role==='user'?'q':'a'}">${esc(m.content)}</p>`).join('')}${TM.busy?`<p class="cb a now">${esc(TM.out||'考えています…')}</p>`:''}</div>${TM.err?`<em>${esc(TM.err)}</em>`:''}<div class="cq"><button data-b="mic" class="${MIC.on?'on':''}" title="声で聞く" ${MIC.ok?'':'disabled'}>${MICI}</button><input id="tq" placeholder="例:これ、消すべき?" autocomplete="off"><button data-b="tsend" class="p">聞く</button></div>`:'';
 
+// カードの説明の足りない分。土地は性質から作る(2026/12/31)
+Object.assign(TXT,{HRS:'(2)乗り物。タップ:墓地1つから2枚まで追放。大きさは追放した枚数。搭乗2',CEP:'(1)(白)インスタント。黒か赤のパーマネント1つを追放',RIP:'(1)(白)。出たとき墓地を全部追放。墓地に置かれる物は、代わりに追放',JWL:'(6)。出たとき3枚引く。タップ:好きな色1色のマナ3点。攻撃してブロックされなかったら、攻撃した側が3枚引いて、起きた状態の宝石をもらう',DSN:'(9)伝説の宇宙船。出たときと自分のアップキープに、山札の上4枚を追放し、パーマネントは全部場に出す。配備9でクリーチャーになり、自分のクリーチャー全部に+3/+3',TRA:'(青)(青)ソーサリー。アーティファクト1つを生け贄に、アーティファクトを1枚探して出す。重くなる分は、差をマナで払う(払わなければ墓地へ)。生け贄は解決のとき',PMM:'(3)と、青マナか2点。場のアーティファクトかクリーチャーのコピーとして出てよい(アーティファクトでもある)',PEN:'(5)伝説。呪文を唱えるたび、自分の土地でない物を全部起こす',MEL:'(X)(赤)ソーサリー。マナ総量X以下のアーティファクトを全部破壊',EBN:'(1)(黒)2/2。自分の戦闘の開始時、墓地のカード1枚まで追放。(1)(黒):順応2。+1/+1カウンターが置かれるたび、これで追放したクリーチャー1体を場に出す(速攻。次の終了ステップに生け贄)',HVM:'(3)(黒)(黒)5/4威迫。出たとき、ほかのクリーチャー全部が−2/−2。(1)(黒)と捨てる:クリーチャー1体を−2/−2',BAH:'(9)の英雄譚・クリーチャー。9/9飛行。I・II章:土地でない物を1つ破壊。III章:2枚引く。IV章:ほかの自分の物のマナ総量の合計だけ、相手にダメージ',TRS:'タップと生け贄:好きな色1マナ',MON:'自分の終了ステップに1枚引く。戦闘ダメージを受けると、統治者が相手に移る'});
+for(const k in D){if(TXT[k]||!D[k].t.includes('L'))continue;const c=D[k],N={W:'白',U:'青',B:'黒',R:'赤',G:'緑',C:'無色'};if(c.fetch)TXT[k]=`1点払って生け贄:山札から${c.fetch.join('か')}を1枚探して場に出す`;else if(c.mana)TXT[k]=(c.basic?'基本土地。':c.sub&&c.sub.length?c.sub.join('・')+'。':'土地。')+c.mana.map(x=>N[x]||x).join('か')+'のマナ'+(c.pl3?'。3点払わなければ、寝て出る':c.etbt?'。寝て出る':'')+(c.surv?'。出たとき諜報1':'')}
+// 確定リストと見比べて、抜けを足した分
+Object.assign(TXT,{CAV:'無色1マナ。または、選んだタイプ(マーフォーク)の呪文だけに使える色マナが出て、その呪文は打ち消されない',WAS:'無色1マナ。タップと生け贄で、基本でない土地1つを破壊',KAR:'伝説の土地。白1マナ。または、タップで伝説のクリーチャー1体を手札に戻す',MSC:'全部のクリーチャーが-2/-2。相手が平地、自分が沼を持っていれば、ただで唱えられる',DAU:'3/2、シャドー。対戦相手の墓地に落ちる札を追放する。タップと生け贄で、追放した札1枚をただで使える',MAZ:'マナは出ない。タップ:攻撃クリーチャー1体を起こし、それが与える戦闘ダメージも受ける戦闘ダメージも0にする',PRF:'(1)(赤)ソーサリー。対戦相手のアーティファクトか土地を壊す(相手は基本土地を寝かせて出してよい)。自分は1枚引く',LAN:'(1)。出たとき墓地の札1枚を追放。タップと生け贄:相手の墓地を全部追放。(1)とタップと生け贄:1枚引く',BMR:'(青)ソーサリー。土地でない物1つを手札に戻す。自分の物なら1枚引く',COV:'(青)。土地でない物を手札に戻す。戻された側は、土地1つを生け贄にしてコピーを撃ってよい',MIT:'1/1。死ぬと2点回復。(緑)と生け贄でアーティファクトかエンチャント1つを追放',TRK:'(1)(黒)、2/1、プロテクション(白)。キッカー(黒)(黒)で2枚でたらめに捨てさせる。相手が捨てるたび+1/+1カウンター',AGD:'墓地から、マナ総量がX以下で互いに違うクリーチャーを戻す。土地の面は黒で、3点払えば起きて出る',DSP:'(2)。1ターンに2つ目からの呪文は(1)ずつ重くなる。2マナ以上出る土地は◇1マナしか出ない',VIB:'5マナ4/4。赤2つを払っていれば3点。緑2つを払っていれば土地を1枚探して2点回復。どちらか2マナだけで唱えて(想起)すぐ生け贄にもできる',EDG:'土地が4つ以下なら、基本土地を1枚寝かせて出す。または、土地1つを生け贄にして捨てると1枚引く(サイクリング)',SWR:'沼渡りを持つクリーチャー。2点払って捨てると1枚引く(サイクリング)',HOG:'8/8、トランプル、伝説。マナでは払えず、召集と探査だけで合わせて7。墓地からも唱えられる。黒か緑のクリーチャーが2体要る',MNL:'(2)。自分のアンタップで起きない((4)で起こせる)。タップ:無色3マナ',BLZ:'◇1マナ。カウンター1個で出る。(X)(X)とタップ:X個増やす。(3)とタップと生け贄:マナ総量がカウンターの数と同じ、土地でないパーマネントを全部壊す'});
+
 // ---- 自分で用意した画像。このブラウザの中だけに保存し、どこにも送らない
 const OWN={};const BK={SNKb:'催眠の泉'};const BKEN={SNKb:'Soporific Springs'};
 let odb=null;const odbOpen=()=>odb||(odb=new Promise((ok,ng)=>{try{const r=indexedDB.open('spar',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)}catch(e){ng(e)}}));
@@ -4799,7 +4805,7 @@ const OPT=Object.assign({first:'r',games:1,opp:'?',img:'ja',speed:1,think:1900,k
 if(OPT.v!==2){const o=store.get('opt',{});OPT.paper=false;if('tts'in o)OPT.vo=o.tts?'m':'off';OPT.v=2}
 // 12/28から:はじめは「文字だけ」
 if(OPT.v3!==1){OPT.vo='off';OPT.v3=1}
-OPT.tts=OPT.vo!=='off';
+OPT.tts=OPT.vo!=='off';if(OPT.tx===undefined)OPT.tx='0';
 const STEPS=[['upkeep','アップキープ'],['draw','ドロー'],['main1','メイン1'],['bc','戦闘開始'],['atk','攻撃'],['blocked','ブロック後'],['dmg','ダメージ後'],['main2','メイン2'],['end','終了']];const STS={upkeep:'アップ',draw:'ドロー',main1:'メイン1',bc:'戦闘',atk:'攻撃',blocked:'ブロック',dmg:'ダメージ',main2:'メイン2',end:'終了'};
 const STOP=store.get('stop',{me:{main1:1,main2:1,blocked:1},op:{bc:1,atk:1,end:1}});
 const S={mode:'setup',tok:0,dec:[],W:[],q:null,sel:{},menu:null,pop:null,IMG:{},imgMsg:'',match:null,time:0,open:0,main:null,side:null,note:''};
@@ -4961,8 +4967,9 @@ function gameH(){const G=S.G,q=S.q,me=G.P[0],op=G.P[1],over=S.mode==='over';cons
  <div class="bar me">${who(0,'自分:'+meN())}<div class="hand">${me.hand.map(cc).join('')}${me.paper&&!over?paperH(q,me,cc):''}</div></div></div>
  <div class="tk">${panelH()}</div>${S.menu?menuH():''}${popH()}<div id="zoom"></div>`}
 function paperH(q,me,cc){const ids=q&&q.kind==='act'?new Set(q.opts.map(o=>o.id)):new Set();const L=reps(me).filter(c=>ids.has(c.id));return`<div class="papn">紙の手札<b>${me.unk}枚</b>${L.length?'いま使える札→':''}</div>${L.map(cc).join('')}`}
+const txH=k=>String(OPT.tx)==='1'&&TXT[k]?`<p class="txd">${esc(TXT[k])}</p>`:'';
 function stackH(){const G=S.G,q=S.q;if(!G.stack.length)return'';const T=q&&q.kind==='target'?q.opts.map(o=>o.sid):[];const L=G.stack.slice().reverse();const top=L[0];const src=s=>s.kind==='spell'?s.card.k:s.k;
- return`<div class="stk"><div class="s1 ${T.includes(top.sid)?'tgt':''}" data-s="${top.sid}"><span class="c big" data-k="${src(top)}">${face(src(top))}</span><div><b>${top.c?'相手':'自分'}の${esc(top.n)}</b>${top.tg&&top.tg.length?`<p>対象:${esc(tn(G,top.tg[0]))}</p>`:''}${top.unc?'<p>打ち消されない</p>':''}<p>${top.c?'相手':'自分'}の残りマナ ${freeMana(G,top.c)}</p></div></div>${L.slice(1).map(s=>`<button class="s2 ${T.includes(s.sid)?'tgt':''}" data-s="${s.sid}">その下:${s.c?'相手':'自分'}の${esc(s.n)}</button>`).join('')}</div>`}
+ return`<div class="stk"><div class="s1 ${T.includes(top.sid)?'tgt':''}" data-s="${top.sid}"><span class="c big" data-k="${src(top)}">${face(src(top))}</span><div><b>${top.c?'相手':'自分'}の${esc(top.n)}</b>${top.tg&&top.tg.length?`<p>対象:${esc(tn(G,top.tg[0]))}</p>`:''}${top.unc?'<p>打ち消されない</p>':''}${txH(src(top))}<p>${top.c?'相手':'自分'}の残りマナ ${freeMana(G,top.c)}</p></div></div>${L.slice(1).map(s=>`<button class="s2 ${T.includes(s.sid)?'tgt':''}" data-s="${s.sid}">その下:${s.c?'相手':'自分'}の${esc(s.n)}</button>`).join('')}</div>`}
 const TAXK={DAZ:1,FLU:1,PIE:2,MLK:3,MYD:3};
 function promptT(){const G=S.G,q=S.q;if(!q)return S.think?'相手が考え中…':'…';const top=G.stack[G.stack.length-1];switch(q.kind){case'act':if(top&&top.c===1&&TAXK[top.k]&&(top.tg||[]).some(t=>{const s=G.stack.find(z=>z.sid===t.sid);return s&&s.c===0&&!uncS(G,s)})){const n=TAXK[top.k],L=G.P[0].bf.filter(x=>x.lock);L.forEach(x=>x.lock=0);const y=canPay(G,0,{g:n});L.forEach(x=>x.lock=1);return`${top.n}。`+(y?`通すと、(${n})を払うか聞きます`:`(${n})を払えるマナがありません`)}if(top)return q.opts.length?`${top.n}に対応しますか?`:`${top.n}。いま使える札はありません`;return G.act===0?({main1:'メイン1。何をしますか?',main2:'メイン2。何をしますか?',blocked:'ブロックのあと。何かしますか?'}[G.step]||'何かしますか?'):({bc:'相手の戦闘開始。何かしますか?',atk:'攻撃されています。何かしますか?',end:'相手のターンの終わり。何かしますか?'}[G.step]||'何かしますか?');
   case'target':return(q.msg||'対象')+'を選んでください';case'attack':{const n=Object.keys(S.sel).filter(i=>S.sel[i]===0).reduce((s,i)=>s+pow(G,byId(G,q.opts[i])),0);return`攻撃するクリーチャーを選んでください${n?`(本体に${n}点)`:''}`}case'block':return S.bsel?'止める相手を選んでください':'ブロックするクリーチャーを選んでください';case'mull':return'この手札をキープしますか?';default:return q.msg||''}}
@@ -5064,6 +5071,7 @@ function setupH(){const r=(k,v,t,c)=>`<button data-o="${k}:${v}" class="${c?c+' 
  <div class="g"><h3>${PHONE?'思考時間':'相手の思考時間'}</h3>${[[0,'なし','とても弱い'],[900,'1秒','弱い'],[1900,'2秒','ふつう'],[4800,'5秒','強い']].map(([v,t,g])=>`<button data-o="think:${v}" class="th ${v===1900?'rnd ':''}${+OPT.think===v?'on':''}">${t}<small>${g}</small></button>`).join('')}</div>
  <div class="g"><h3>相手の知識</h3>${[[1,'初心者','マーフォークを知らない'],[2,'中級者','薬瓶と島渡りは知っている'],[3,'上級者','よくある形を知っている'],[4,'全知全能','60枚を全部知っている']].map(([v,t,g])=>`<button data-o="kn:${v}" class="th ${v===3?'rnd ':''}${+OPT.kn===v?'on':''}">${t}<small>${g}</small></button>`).join('')}</div>
  <div class="g"><h3>画面の進み方</h3>${r('speed','0.4','速い')}${r('speed','1','ふつう','rnd')}${r('speed','1.8','ゆっくり')}</div>
+ <div class="g"><h3>カードの説明</h3>${r('tx','1','出す')}${r('tx','0','出さない','rnd')}</div>
  <div class="g"><h3>相手のセリフ</h3>${r('vo','off','文字だけ','rnd')}${r('vo','m','声1')}${r('vo','f','声2')}</div></div>
  <div class="rpslot">${repBarH()}</div><div class="go"><button data-b="go" class="p">対戦を始める</button>${contOf()?`<button data-b="cont">続きから(${contOf().cfg.hid||contOf().cfg.opn}、${Math.ceil(contOf().t/2)||1}ターン目)</button>`:''}<button data-b="scn">場面から始める</button><button data-b="rec">成績</button>${S.pop==='rec'?recH():''}${PHONE&&document.fullscreenEnabled?`<button data-b="full">${document.fullscreenElement?'全画面をやめる':'全画面'}</button>`:''}</div>
  ${repKeyH()}<details ${store.get('opt',null)?'':'open'}><summary>あそびかた</summary><div class="hw">
@@ -5139,7 +5147,7 @@ document.addEventListener('keydown',e=>{if(S.mode!=='game'||e.ctrlKey||e.metaKey
  if(q.kind==='pick'){const n=+k;if(n&&n<=q.opts.length)go(()=>answer(n-1));return}
  if(k==='e'&&q.kind==='act'&&(!S.G.stack.length||S.G.act===1&&!q.opts.length))go(S.G.act===0?act.end:act.skip);if((k==='a'||k==='w'&&fulW(S.G).length)&&(q.kind==='attack'||q.kind==='act'&&S.G.act===0&&S.G.step==='main1'&&!S.G.stack.length&&fulN(S.G)))go(k==='a'?act.all:act.allp0)});
 // 札に乗せると大きく見せる
-document.addEventListener('mouseover',e=>{const z=$('#zoom');if(!z)return;const c=e.target.closest('[data-k]');if(!c||c.classList.contains('big')||!imgOf(c.dataset.k)){z.innerHTML='';return}const r=c.getBoundingClientRect();z.innerHTML=face(c.dataset.k);z.className=r.left>innerWidth/2?'lft':'rgt'});
+document.addEventListener('mouseover',e=>{const z=$('#zoom');if(!z)return;const c=e.target.closest('[data-k]');const tx=c&&String(OPT.tx)==='1'&&TXT[c.dataset.k];if(!c||c.classList.contains('big')||!D[c.dataset.k]||!imgOf(c.dataset.k)&&!tx){z.innerHTML='';return}const r=c.getBoundingClientRect();z.innerHTML=(imgOf(c.dataset.k)?face(c.dataset.k):'')+(tx?`<div class="ztx"><b>${esc(D[c.dataset.k].n)}</b><p>${esc(tx)}</p></div>`:'');z.className=r.left>innerWidth/2?'lft':'rgt'});
 setTimeout(()=>{paint();loadImgs();ownLoad()},0);
 
 // ---- 「おかしい」ボタン:場面を残して、報告用チャンネルへ送る(鍵が無いときは、ためて共有・コピー)
